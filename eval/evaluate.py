@@ -9,10 +9,32 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
+
 from app.config import get_settings
 from app.ingestion import ingest_files
-from app.rag_chain import ABSTENTION_TEXT, RAGChain
+from app.rag_chain import ABSTENTION_TEXT, RAGChain, format_sources
 from app.vector_store import HybridVectorStore
+
+JUDGE_PROMPT = """You are a strict RAG faithfulness judge.
+Given a Context and an Answer, determine if EVERY factual claim in the Answer is directly supported by the Context.
+Respond with ONLY a JSON object: {"faithful": true} or {"faithful": false}."""
+
+
+def judge_faithfulness(llm: ChatGoogleGenerativeAI, answer: str, context: str) -> bool:
+    """Use LLM-as-a-Judge to verify if an answer is strictly faithful to retrieved context."""
+    try:
+        resp = llm.invoke(
+            [
+                SystemMessage(content=JUDGE_PROMPT),
+                HumanMessage(content=f"Context:\n{context}\n\nAnswer:\n{answer}"),
+            ]
+        )
+        text = resp.content if isinstance(resp.content, str) else str(resp.content)
+        return '"faithful": true' in text.lower() or "'faithful': true" in text.lower()
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def main() -> None:
@@ -66,8 +88,10 @@ def main() -> None:
     abstention_str = "N/A (no GOOGLE_API_KEY)"
     citation_prec_str = "N/A (no GOOGLE_API_KEY)"
     groundedness_str = "N/A (no GOOGLE_API_KEY)"
+    faithfulness_str = "N/A (no GOOGLE_API_KEY)"
 
     if chain is not None:
+        judge_llm = chain._get_llm()
         abstained = 0
         for q in unanswerable_qs:
             res = chain.run(q["question"], top_k=4)
@@ -79,6 +103,7 @@ def main() -> None:
 
         cited_expected = 0
         grounded_answers = 0
+        faithful_answers = 0
         for q in answerable_qs:
             res = chain.run(q["question"], top_k=4)
             latencies.append(res["latency_ms"])
@@ -87,11 +112,16 @@ def main() -> None:
                 grounded_answers += 1
                 if any(c.source == q["expected_source"] for c in cits):
                     cited_expected += 1
+                retrieved = store.hybrid_search(q["question"], top_k=4)
+                if judge_faithfulness(judge_llm, res["answer"], format_sources(retrieved)):
+                    faithful_answers += 1
 
         cit_prec = (cited_expected / len(answerable_qs)) * 100 if answerable_qs else 0.0
         ground_rate = (grounded_answers / len(answerable_qs)) * 100 if answerable_qs else 0.0
+        faith_rate = (faithful_answers / len(answerable_qs)) * 100 if answerable_qs else 0.0
         citation_prec_str = f"{cit_prec:.1f}% ({cited_expected}/{len(answerable_qs)})"
         groundedness_str = f"{ground_rate:.1f}% ({grounded_answers}/{len(answerable_qs)})"
+        faithfulness_str = f"{faith_rate:.1f}% ({faithful_answers}/{len(answerable_qs)})"
         avg_latency = sum(latencies) / len(latencies)
 
     print("| Metric | Result |")
@@ -99,6 +129,7 @@ def main() -> None:
     print(f"| **Hit Rate@4** | {hit_rate:.1f}% ({hits}/{len(answerable_qs)}) |")
     print(f"| **Citation Precision** | {citation_prec_str} |")
     print(f"| **Groundedness Rate** | {groundedness_str} |")
+    print(f"| **Faithfulness (LLM-as-a-Judge)** | {faithfulness_str} |")
     print(f"| **Abstention Accuracy** | {abstention_str} |")
     print(f"| **Average Latency (ms)** | {avg_latency:.2f} ms |")
 

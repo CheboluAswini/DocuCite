@@ -28,3 +28,8 @@ jobs:
 
       - name: Run pytest
         run: python -m pytest -v tests/
+
+      - name: Run RAG Evaluation & Faithfulness Judge
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: python eval/evaluate.py
