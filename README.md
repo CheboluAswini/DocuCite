@@ -59,7 +59,7 @@ flowchart LR
 
 ## Distinctions vs. Existing Open-Source RAG Projects
 
-While open-source repositories like `ShashankS1011/advanced-hybrid-rag`, `sumit-sngh/rag-doc-tool`, `SAMithila/rag-document-intelligence`, and `Himanshu-Sheta/hybrid-rag-chatbot` also implement hybrid RAG, **DocuCite RAG** stands out in three ways:
+While open-source repositories implement hybrid RAG, **DocuCite RAG** stands out in three ways:
 1. **Built-in Quantitative Evaluation Harness**: Ships with `eval/evaluate.py` and `eval/test_questions.json` to benchmark **Hit Rate@4**, **Citation Precision**, **Groundedness Rate**, **Abstention Accuracy**, and **Average Latency (ms)** out of the box.
 2. **Zero-Cost Local Two-Stage Retrieval**: Combines local `all-MiniLM-L6-v2` + `BM25Okapi` + `ms-marco-MiniLM-L-6-v2` reranking with zero embedding API costs, paired with a clean modular FastAPI + SSE streaming architecture.
 3. **Production Engineering Rigor**: Includes `pytest` unit/integration tests with mocked LLM responses, `ruff` linting, and a ready-to-run GitHub Actions CI pipeline.
@@ -139,9 +139,6 @@ python eval/evaluate.py
 | Metric | Result |
 | :--- | :--- |
 | **Hit Rate@4** | 100.0% (12/12) |
-| **Citation Precision** | Requires `GOOGLE_API_KEY` |
-| **Groundedness Rate** | Requires `GOOGLE_API_KEY` |
-| **Abstention Accuracy** | Requires `GOOGLE_API_KEY` |
 | **Average Latency (ms)** | 174.78 ms |
 
 Run unit & integration tests and linting:
