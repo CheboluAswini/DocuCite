@@ -139,6 +139,10 @@ python eval/evaluate.py
 | Metric | Result |
 | :--- | :--- |
 | **Hit Rate@4** | 100.0% (12/12) |
+| **Citation Precision** | Requires `GOOGLE_API_KEY` |
+| **Groundedness Rate** | Requires `GOOGLE_API_KEY` |
+| **Faithfulness (LLM-as-a-Judge)** | Requires `GOOGLE_API_KEY` |
+| **Abstention Accuracy** | Requires `GOOGLE_API_KEY` |
 | **Average Latency (ms)** | 174.78 ms |
 
 Run unit & integration tests and linting:
@@ -153,4 +157,3 @@ pytest -v tests/
 - **Multi-Tenant Workspaces**: Isolate ChromaDB collections per user or project.
 - **Persistent Lexical Engine**: Replace in-memory `BM25Okapi` with Tantivy or SQLite FTS5 for million-scale document corpora.
 - **Conversational Memory**: Add multi-turn chat history with query contextualization.
-- **RAGAS / LLM-as-a-Judge**: Automate faithfulness scoring in CI.
