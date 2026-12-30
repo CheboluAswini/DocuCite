@@ -1,0 +1,107 @@
+[
+  {
+    "id": "q1",
+    "question": "What HTTP status code does FastAPI return when Pydantic request validation fails?",
+    "expected_source": "fastapi_guide.md",
+    "expected_keyword": "422",
+    "answerable": true
+  },
+  {
+    "id": "q2",
+    "question": "How does FastAPI handle dependency caching within a single request?",
+    "expected_source": "fastapi_guide.md",
+    "expected_keyword": "use_cache=False",
+    "answerable": true
+  },
+  {
+    "id": "q3",
+    "question": "Which two libraries is FastAPI built on top of?",
+    "expected_source": "fastapi_guide.md",
+    "expected_keyword": "Starlette",
+    "answerable": true
+  },
+  {
+    "id": "q4",
+    "question": "What command runs FastAPI in development mode with auto-reload?",
+    "expected_source": "fastapi_guide.md",
+    "expected_keyword": "--reload",
+    "answerable": true
+  },
+  {
+    "id": "q5",
+    "question": "What is the difference between a Docker image and a Docker container?",
+    "expected_source": "docker_basics.md",
+    "expected_keyword": "immutable",
+    "answerable": true
+  },
+  {
+    "id": "q6",
+    "question": "Why should you use multi-stage builds in a Dockerfile?",
+    "expected_source": "docker_basics.md",
+    "expected_keyword": "multi-stage",
+    "answerable": true
+  },
+  {
+    "id": "q7",
+    "question": "How do you run a Docker container in detached mode with port mapping?",
+    "expected_source": "docker_basics.md",
+    "expected_keyword": "docker run -d -p",
+    "answerable": true
+  },
+  {
+    "id": "q8",
+    "question": "Which command starts all services defined in a Docker Compose file?",
+    "expected_source": "docker_basics.md",
+    "expected_keyword": "docker compose up -d",
+    "answerable": true
+  },
+  {
+    "id": "q9",
+    "question": "What is the default index type in PostgreSQL?",
+    "expected_source": "postgresql_indexing.md",
+    "expected_keyword": "B-Tree",
+    "answerable": true
+  },
+  {
+    "id": "q10",
+    "question": "Which PostgreSQL index type is best for JSONB and full-text search?",
+    "expected_source": "postgresql_indexing.md",
+    "expected_keyword": "GIN",
+    "answerable": true
+  },
+  {
+    "id": "q11",
+    "question": "How can you inspect the actual execution plan of a PostgreSQL SELECT query?",
+    "expected_source": "postgresql_indexing.md",
+    "expected_keyword": "EXPLAIN (ANALYZE, BUFFERS)",
+    "answerable": true
+  },
+  {
+    "id": "q12",
+    "question": "What is a partial index in PostgreSQL?",
+    "expected_source": "postgresql_indexing.md",
+    "expected_keyword": "WHERE",
+    "answerable": true
+  },
+  {
+    "id": "u1",
+    "question": "How do I configure Kubernetes HorizontalPodAutoscaler for GPU workloads?",
+    "expected_source": null,
+    "expected_keyword": null,
+    "answerable": false
+  },
+  {
+    "id": "u2",
+    "question": "What is the default port for Redis Sentinel?",
+    "expected_source": null,
+    "expected_keyword": null,
+    "answerable": false
+  },
+  {
+    "id": "u3",
+    "question": "How does React Server Components streaming work in Next.js 15?",
+    "expected_source": null,
+    "expected_keyword": null,
+    "answerable": false
+  }
+]
